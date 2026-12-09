@@ -27,8 +27,9 @@ Code rules for this repo. Figma rules (tokens, naming, component builds) live in
 
 ## Checks
 
-- Before a commit: `pnpm format:check`, `pnpm lint`, `pnpm build`. Claude can run Prettier, ESLint and `tsc --noEmit` through `node node_modules/...` from the folder-access shell, but not Vite or Storybook builds that need macOS binaries. Josh runs those.
-- Planned: `typecheck`, `test` and `check` scripts (JT-21), CI and a ruleset on `main` (JT-22), a lockfile audit with expiring exceptions (JT-23), Storybook a11y and story tests (JT-24), Chromatic with a snapshot budget (JT-25). Update this section as each lands.
+- Before a commit: `pnpm check` (format:check, lint, typecheck, test, build). `build-storybook` stays out of `check`; CI runs it. Claude can run Prettier, ESLint and `tsc --noEmit` through `node node_modules/...` from the folder-access shell, but not Vite or Storybook builds that need macOS binaries. Josh runs those.
+- Unit tests: Vitest `unit` project in `vite.config.ts`, jsdom + React Testing Library, files `src/**/*.test.{ts,tsx}`. pnpm is pinned via `packageManager`; bump it only past the cooldown.
+- Planned: CI and a ruleset on `main` (JT-22), a lockfile audit with expiring exceptions (JT-23), Storybook a11y and story tests (JT-24), Chromatic with a snapshot budget (JT-25). Update this section as each lands.
 
 ## Data
 
